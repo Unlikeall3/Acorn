@@ -30,7 +30,24 @@ jobs:
           gradle-version: "8.9"
 
       - name: Build debug APK
-        run: gradle :app:assembleDebug --no-daemon --stacktrace
+        run: |
+          set -o pipefail
+          gradle :app:assembleDebug --no-daemon --console=plain 2>&1 | tee build.log
+
+      - name: Show errors summary
+        if: failure()
+        run: |
+          echo "=========== ERRORS ==========="
+          grep -nE "^e: |error:|What went wrong|Execution failed|Could not resolve|AAPT|Caused by" build.log | head -60 || true
+          echo "=========== CONTEXT ==========="
+          grep -n -A12 "What went wrong" build.log | head -60 || true
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
 
       - name: Rename APK
         run: cp app/build/outputs/apk/debug/app-debug.apk Acorn-debug.apk
