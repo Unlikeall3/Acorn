@@ -29,10 +29,18 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Build debug APK
+      - name: Build debug APK (with retries)
         run: |
-          set -o pipefail
-          gradle :app:assembleDebug --no-daemon --console=plain 2>&1 | tee build.log
+          for i in 1 2 3; do
+            echo "=== Build attempt $i ==="
+            if gradle :app:assembleDebug --no-daemon --console=plain 2>&1 | tee build.log; then
+              if grep -q "BUILD SUCCESSFUL" build.log; then exit 0; fi
+            fi
+            # retry only for network problems (e.g. HTTP 429 from Maven Central)
+            if ! grep -qE "429|Could not GET|Could not resolve|Received status code|timed out" build.log; then exit 1; fi
+            sleep $((i * 30))
+          done
+          exit 1
 
       - name: Show errors summary
         if: failure()
