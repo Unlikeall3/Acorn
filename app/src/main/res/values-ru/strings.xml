@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Acorn</string>
+    <string name="tagline">Запись CoreELEC и других загрузочных образов на USB-накопители и SD-карты - без root.</string>
+
+    <string name="step_drive">1. Накопитель</string>
+    <string name="step_image">2. Образ</string>
+    <string name="step_remote">3. Пульт (необязательно)</string>
+
+    <string name="no_drive">Накопитель не найден. Подключите флешку или картридер через OTG-переходник.</string>
+    <string name="grant_access">Разрешить доступ</string>
+
+    <string name="choose_file">Выбрать файл</string>
+    <string name="download_coreelec">Скачать CoreELEC</string>
+    <string name="supported_formats">Поддерживаются: .img, .iso, .img.gz, .zip</string>
+    <string name="no_image">Образ не выбран</string>
+    <string name="clear">Сбросить</string>
+
+    <string name="choose_remote">Выбрать пульт</string>
+    <string name="remote_hint">Выбранный remote.conf будет скопирован в корень накопителя после записи.</string>
+    <string name="no_remote">Нет</string>
+
+    <string name="write">Записать на накопитель</string>
+    <string name="cancel">Отмена</string>
+    <string name="close">Закрыть</string>
+    <string name="ok">OK</string>
+    <string name="retry">Повторить</string>
+
+    <string name="warn_title">Все данные будут удалены</string>
+    <string name="warn_text">Всё содержимое %1$s будет безвозвратно удалено и заменено образом %2$s.</string>
+    <string name="warn_confirm">Стереть и записать</string>
+
+    <string name="writing">Запись образа…</string>
+    <string name="mounting">Подключение раздела COREELEC…</string>
+    <string name="finalizing">Завершение…</string>
+    <string name="progress_line">%1$d%% • %2$s/с • осталось %3$s</string>
+    <string name="eta_unknown">расчёт…</string>
+    <string name="keep_open">Не закрывайте приложение и не отключайте накопитель.</string>
+
+    <string name="dtb_title">Выберите DTB</string>
+    <string name="dtb_hint">Выберите device tree для вашей приставки. Он будет скопирован в корень накопителя как dtb.img.</string>
+    <string name="search_hint">Поиск (напр. g12b_s922x)</string>
+    <string name="skip">Пропустить</string>
+    <string name="nothing_found">Ничего не найдено</string>
+
+    <string name="done_title">Накопитель готов</string>
+    <string name="done_text">Можно безопасно извлечь накопитель и вставить его в ТВ-приставку.</string>
+    <string name="done_dtb">dtb.img установлен из %1$s</string>
+    <string name="done_nodtb">Папка device_trees или файлы .dtb не найдены - dtb.img не создан.</string>
+    <string name="done_dovi">Dolby Vision: если он вам нужен, скачайте файл dovi.ko самостоятельно и добавьте его в корень флешки (рядом с dtb.img). Acorn этот файл не содержит.</string>
+    <string name="done_remote">remote.conf скопирован на накопитель.</string>
+
+    <string name="error_title">Ошибка</string>
+    <string name="cancelled">Запись отменена. Содержимое накопителя может быть повреждено.</string>
+    <string name="permission_denied">Доступ к USB-устройству отклонён.</string>
+    <string name="err_no_device">Накопитель не найден. Переподключите его и повторите.</string>
+    <string name="err_too_big">Образ больше, чем накопитель.</string>
+    <string name="err_mount">Не удалось подключить раздел COREELEC после записи.</string>
+    <string name="err_zip">В ZIP-архиве не найден образ диска.</string>
+    <string name="err_no_block">Накопитель не предоставляет блочное устройство.</string>
+
+    <string name="dl_title">Скачать CoreELEC</string>
+    <string name="dl_loading">Загрузка…</string>
+    <string name="dl_failed">Не удалось загрузить список: %1$s</string>
+    <string name="dl_downloading">Загрузка %1$s</string>
+    <string name="dl_prerelease">пре-релиз</string>
+
+    <string name="remote_title">Выбор пульта</string>
+    <string name="browse_title">Выбор образа</string>
+    <string name="browse_internal">Внутренняя память</string>
+    <string name="browse_app_folder">Папка Acorn (разрешения не нужны)</string>
+    <string name="browse_empty">Здесь нет образов (.img, .iso, .gz, .zip)</string>
+    <string name="browse_no_access">Нет доступа к этому хранилищу. Разрешите Acorn доступ ко всем файлам или скопируйте образ в папку Acorn: %1$s</string>
+    <string name="browse_grant">Дать доступ</string>
+    <string name="browse_refresh">Обновить</string>
+    <string name="browse_up">На уровень вверх</string>
+</resources>
